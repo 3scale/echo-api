@@ -81,6 +81,11 @@ end
 ECHO_HEADER_PREFIX_SIZE = 'HTTP_ECHO_'.size
 
 def echo_response
+  # Sinatra parses request params before the route runs, which consumes
+  # rack.input. Rack 3 does not require rack.input to be rewindable, so the
+  # body has to be re-read from the start or form-encoded and multipart
+  # payloads come back empty.
+  request.body.rewind if request.body.respond_to?(:rewind)
   body = request.body.read
   hash = Digest::SHA1.base64digest(body)
   # B64 encode if contains obviously non-printable character(s).
@@ -121,7 +126,7 @@ def echo_response
   # Prefer JSON if possible, including cases of unrecognised/erroneous types.
   if request.accept?('application/xml') && !request.accept?('application/json')
     content_type 'application/xml'
-    build_xml_response(response_args)
+    build_xml_response(**response_args)
   else
     content_type 'application/json'
     JSON.pretty_generate(response_args)
