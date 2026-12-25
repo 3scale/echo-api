@@ -17,10 +17,10 @@ GEM
     mini_portile2 (2.8.9)
     mustermann (3.1.1)
     nio4r (2.7.5)
-    nokogiri (1.19.7)
+    nokogiri (1.19.8)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-linux-gnu)
+    nokogiri (1.19.8-x86_64-linux-gnu)
       racc (~> 1.4)
     opentelemetry-api (1.11.1)
       logger
